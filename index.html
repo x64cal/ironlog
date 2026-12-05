@@ -169,6 +169,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 @media (max-width:400px){.row3{grid-template-columns:1fr 1fr}.habits{gap:5px}.hb{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style>
+/* Respect iPhone safe areas in standalone (installed) mode so the notch
+   doesn't cover the top and content clears the home indicator. */
+@supports (padding: env(safe-area-inset-top)) {
+  body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  #a2hs { bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
